@@ -15,3 +15,7 @@
 
 ## 發布
 Vercel 匯入此專案，Framework Preset 選 **Other**，其餘維持預設即可。之後每次推送到 `main` 都會自動更新網站。
+
+## 蔬果獵人（校慶蔬果感官探索）
+
+平板遊戲，網址：`/veg-hunter/`，單一 `veg-hunter/index.html`（圖片、字型、音樂都已內嵌）。
