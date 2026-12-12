@@ -16,11 +16,15 @@
   @media (min-aspect-ratio:16/9){canvas{width:auto;height:100%}}
   #rot{display:none;position:fixed;inset:0;background:#120d22;color:#fff4d6;font:22px/1.6 "GameNum","GameTC","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;z-index:9}
   #rot b{display:block;font-size:30px;color:#ffd65c;margin-bottom:8px}
-  @media (orientation:portrait){#rot{display:flex}}
+  /* 手機直拿（例如臉書內建瀏覽器無法轉向）時，把整個遊戲轉 90 度顯示，橫拿手機就能玩 */
+  @media (orientation:portrait){
+    #wrap{inset:auto;top:50%;left:50%;width:100vh;height:100vw;width:100dvh;transform:translate(-50%,-50%) rotate(90deg)}
+    #wrap canvas{width:min(100vh,calc(100vw * 16 / 9));width:min(100dvh,calc(100vw * 16 / 9));height:auto;max-height:none}
+  }
 </style>
 </head>
 <body>
-<div id="rot"><div><b>請把平板轉成橫的</b>轉過來後，遊戲就會出現。</div></div>
+<div id="rot"><div><b>請把手機或平板轉成橫的</b>轉過來後，遊戲就會出現。</div></div>
 <div id="wrap"><canvas id="c" width="1920" height="1080"></canvas></div>
 <script>
 // 蔬果獵人（審閱原型 v0.1）：點擊飛起來的蔬果，收進袋子。單一檔案、離線可開。
@@ -481,7 +485,7 @@ function collect(v) {
 }
 
 // ---------- 輸入 ----------
-function toCanvas(e) { const r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; }
+function toCanvas(e) { const r = c.getBoundingClientRect(); if (matchMedia('(orientation:portrait)').matches) return { x: (e.clientY - r.top) / r.height * W, y: (r.right - e.clientX) / r.width * H }; return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; }
 const inRect = (p, r) => p.x >= r[0] && p.x <= r[0] + r[2] && p.y >= r[1] && p.y <= r[1] + r[3];
 const BTN = { mode0: [450, 688, 320, 104], mode1: [800, 688, 320, 104], mode2: [1150, 688, 320, 104], start: [660, 806, 600, 140], next: [700, 860, 520, 130], pause: [1600, 960, 150, 96], mute: [1770, 960, 130, 96], resume: [610, 560, 330, 120], home: [980, 560, 330, 120], titleMute: [1770, 30, 130, 96] };
 c.addEventListener('pointerdown', e => {
